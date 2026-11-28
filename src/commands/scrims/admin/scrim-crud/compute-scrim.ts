@@ -1,10 +1,8 @@
 import { AdminCommand } from "../../../command";
 import { CustomInteraction } from "../../../interaction";
-import { ScrimService } from "../../../../services/scrim-service";
-import { AuthService } from "../../../../services/auth";
 import { AlertService } from "../../../../services/alert";
 import { DiscordService } from "../../../../services/discord";
-import { OverstatService } from "../../../../services/overstat";
+import { ScrimService, AuthService, OverstatService } from "@vesa-gg/core";
 
 export class ComputeScrimCommand extends AdminCommand {
   constructor(

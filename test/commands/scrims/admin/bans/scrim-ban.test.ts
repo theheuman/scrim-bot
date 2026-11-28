@@ -10,10 +10,9 @@ import {
 import SpyInstance = jest.SpyInstance;
 import { ScrimBanCommand } from "../../../../../src/commands/scrims/admin/bans/scrim-ban";
 import { CustomInteraction } from "../../../../../src/commands/interaction";
-import { AuthService } from "../../../../../src/services/auth";
 import { AlertService } from "../../../../../src/services/alert";
-import { BanService } from "../../../../../src/services/ban";
 import { provideMagickalMock } from "../../../../mocks/magickal-mock";
+import { AuthService, BanService, DiscordUserRef } from "@vesa-gg/core";
 
 describe("Scrim ban", () => {
   // this is supposed to be a Snowflake but I don't want to mock it strings work just fine
@@ -21,11 +20,7 @@ describe("Scrim ban", () => {
   let basicInteraction: CustomInteraction;
   let singleUserInteraction: CustomInteraction;
 
-  let addBanSpy: SpyInstance<
-    Promise<string[]>,
-    [usersToBan: User[], startDate: Date, endDate: Date, reason: string],
-    string
-  >;
+  let addBanSpy: jest.SpiedFunction<BanService["addBans"]>;
   let member: GuildMember;
   const supreme: User = { displayName: "Supreme", id: "1" } as unknown as User;
   let editReplySpy: SpyInstance<
@@ -131,7 +126,7 @@ describe("Scrim ban", () => {
     jest.setSystemTime(fakeDate);
 
     addBanSpy.mockImplementation(
-      (usersToBan: User[], _: Date, __: Date, reason: string) => {
+      (usersToBan: DiscordUserRef[], _: Date, __: Date, reason: string) => {
         expect(usersToBan).toEqual([supreme]);
         expect(reason).toEqual("Ban reason");
         return Promise.resolve(["db id"]);
@@ -150,7 +145,7 @@ describe("Scrim ban", () => {
 
   it("Should ban multiple users", async () => {
     addBanSpy.mockImplementation(
-      (usersToBan: User[], _: Date, __: Date, reason: string) => {
+      (usersToBan: DiscordUserRef[], _: Date, __: Date, reason: string) => {
         expect(usersToBan).toEqual([supreme, supreme, supreme]);
         expect(reason).toEqual("Ban reason");
         return Promise.resolve(["db id", "db id 2", "db id 3"]);

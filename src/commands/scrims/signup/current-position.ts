@@ -1,10 +1,13 @@
 import { MemberCommand } from "../../command";
 import { CustomInteraction } from "../../interaction";
-import { SignupService } from "../../../services/signups";
-import { StaticValueService } from "../../../services/static-values";
-import { ScrimType, ScrimSignup } from "../../../models/Scrims";
+import {
+  SignupService,
+  StaticValueService,
+  ScrimType,
+  ScrimSignup,
+  ScrimService,
+} from "@vesa-gg/core";
 import { GetSignupsHelper } from "../../utility/get-signups";
-import { ScrimService } from "../../../services/scrim-service";
 import { AlertService } from "../../../services/alert";
 
 export class CurrentPositionCommand extends MemberCommand {

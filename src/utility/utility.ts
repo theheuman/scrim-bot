@@ -1,6 +1,14 @@
 import { Channel, ForumChannel, GuildMember } from "discord.js";
 import type { APIInteractionGuildMember } from "../../node_modules/discord-api-types/payloads/v10/_interactions/base.d.ts";
 import { ChannelType } from "discord-api-types/v10";
+import { Actor } from "@vesa-gg/core";
+
+// NOTE: omitKey, OVERSTAT_LINK_CHANNEL_URL, buildOverstatWarningMessage, and
+// isJson moved to @vesa-gg/core (they had no discord.js coupling). Import
+// them from "@vesa-gg/core" instead of from here. isGuildMember,
+// isForumChannel, and replaceScrimVariables stay here because they're
+// either discord.js-Client-coupled or (in replaceScrimVariables's case)
+// only used by DiscordService, which itself stays in this repo.
 
 export function isGuildMember(
   value: GuildMember | APIInteractionGuildMember | null,
@@ -35,31 +43,16 @@ export function replaceScrimVariables(
     .replace(/\\n/g, "\n");
 }
 
-export function omitKey<T extends object, K extends keyof T>(
-  obj: T,
-  key: K,
-): Omit<T, K> {
-  const { [key]: _, ...rest } = obj;
-  return rest;
+export function memberRoleIds(member: GuildMember): string[] {
+  return member.roles.cache.map((role) => role.id);
 }
 
-export const OVERSTAT_LINK_CHANNEL_URL =
-  "https://discord.com/channels/1043350338574495764/1341877592139104376";
-
-export function buildOverstatWarningMessage(
-  playerNames: string[],
-  requireOverstat: boolean,
-): string {
-  const playerList = playerNames.join(", ");
-  return requireOverstat
-    ? `Your admin role overrode missing overstats for: ${playerList}`
-    : `The following players have not linked their Overstat: ${playerList}. To accurately sort your team in the future, please let them know to link their Overstat by following the pinned instructions in ${OVERSTAT_LINK_CHANNEL_URL}`;
-}
-
-export function isJson(objectToCheck: unknown): objectToCheck is JSON {
-  return (
-    typeof objectToCheck === "object" &&
-    objectToCheck !== null &&
-    !Array.isArray(objectToCheck)
-  );
+// Builds the transport-agnostic Actor that @vesa-gg/core services expect
+// from the GuildMember discord.js hands us.
+export function toActor(member: GuildMember): Actor {
+  return {
+    id: member.id,
+    displayName: member.displayName,
+    roleIds: memberRoleIds(member),
+  };
 }

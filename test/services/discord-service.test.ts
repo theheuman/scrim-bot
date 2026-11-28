@@ -5,11 +5,10 @@ import {
   MessagePayload,
   OmitPartialGroupDMChannel,
 } from "discord.js";
-import { Scrim } from "../../src/models/Scrims";
+import { Scrim, StaticValueService } from "@vesa-gg/core";
 import { DiscordService } from "../../src/services/discord";
 import { ExtendedClient } from "../../src/ExtendedClient";
 import { ForumThreadChannel } from "discord.js/typings";
-import { StaticValueService } from "../../src/services/static-values";
 import { provideMagickalMock } from "../mocks/magickal-mock";
 import SpyInstance = jest.SpyInstance;
 

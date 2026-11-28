@@ -1,18 +1,20 @@
 import { ForumChannel, PublicThreadChannel } from "discord.js";
 import { AdminCommand } from "../../../command";
 import { CustomInteraction } from "../../../interaction";
-import { ScrimService } from "../../../../services/scrim-service";
 import { formatInTimeZone } from "date-fns-tz";
-import { AuthService } from "../../../../services/auth";
 import { AlertService } from "../../../../services/alert";
-import { StaticValueService } from "../../../../services/static-values";
 import { ForumThreadChannel } from "discord.js/typings";
 import { ChannelType } from "discord-api-types/v10";
 import {
   isForumChannel,
   replaceScrimVariables,
 } from "../../../../utility/utility";
-import { ScrimType } from "../../../../models/Scrims";
+import {
+  ScrimService,
+  AuthService,
+  StaticValueService,
+  ScrimType,
+} from "@vesa-gg/core";
 
 export class CreateScrimCommand extends AdminCommand {
   inputNames = {

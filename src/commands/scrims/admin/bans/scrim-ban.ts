@@ -1,9 +1,7 @@
 import { AdminCommand } from "../../../command";
 import { CustomInteraction } from "../../../interaction";
-import { BanService } from "../../../../services/ban";
-import { setEasternHours } from "../../../../utility/time";
-import { AuthService } from "../../../../services/auth";
 import { AlertService } from "../../../../services/alert";
+import { BanService, setEasternHours, AuthService } from "@vesa-gg/core";
 
 export class ScrimBanCommand extends AdminCommand {
   inputNames = {

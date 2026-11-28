@@ -6,11 +6,10 @@ import {
 } from "discord.js";
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../../../src/commands/interaction";
-import { AuthService } from "../../../../../src/services/auth";
 import { CloseScrimCommand } from "../../../../../src/commands/scrims/admin/scrim-crud/close-scrim";
-import { ScrimService } from "../../../../../src/services/scrim-service";
 import { AlertService } from "../../../../../src/services/alert";
 import { provideMagickalMock } from "../../../../mocks/magickal-mock";
+import { AuthService, ScrimService } from "@vesa-gg/core";
 
 describe("Close scrim", () => {
   let basicInteraction: CustomInteraction;

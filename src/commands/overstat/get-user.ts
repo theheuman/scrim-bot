@@ -1,7 +1,6 @@
 import { AdminCommand } from "../command";
 import { CustomInteraction } from "../interaction";
-import { OverstatService } from "../../services/overstat";
-import { AuthService } from "../../services/auth";
+import { OverstatService, AuthService } from "@vesa-gg/core";
 import { AlertService } from "../../services/alert";
 
 export class GetUserCommand extends AdminCommand {

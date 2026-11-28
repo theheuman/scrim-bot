@@ -6,13 +6,11 @@ import {
   Snowflake,
 } from "discord.js";
 import SpyInstance = jest.SpyInstance;
-import { ExpungedPlayerPrio } from "../../../../../src/models/Prio";
 import { CustomInteraction } from "../../../../../src/commands/interaction";
 import { ExpungePrioCommand } from "../../../../../src/commands/scrims/admin/prio/expunge-prio";
-import { PrioService } from "../../../../../src/services/prio";
-import { AuthService } from "../../../../../src/services/auth";
 import { AlertService } from "../../../../../src/services/alert";
 import { provideMagickalMock } from "../../../../mocks/magickal-mock";
+import { ExpungedPlayerPrio, PrioService, AuthService } from "@vesa-gg/core";
 
 describe("Expunge prio", () => {
   // this is supposed to be a Snowflake but I don't want to mock it strings work just fine

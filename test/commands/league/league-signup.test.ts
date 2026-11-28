@@ -9,12 +9,12 @@ import {
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../src/commands/interaction";
 import { LeagueSignupCommand } from "../../../src/commands/league/league-signup";
-import { LeagueService } from "../../../src/services/league";
 import {
+  LeagueService,
   getPlayerOverstatUrl,
   OverstatService,
-} from "../../../src/services/overstat";
-import { DB } from "../../../src/db/db";
+  DB,
+} from "@vesa-gg/core";
 import { AlertService } from "../../../src/services/alert";
 import { provideMagickalMock } from "../../mocks/magickal-mock";
 

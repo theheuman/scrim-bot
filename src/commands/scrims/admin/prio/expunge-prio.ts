@@ -1,8 +1,7 @@
 import { AdminCommand } from "../../../command";
 import { CustomInteraction } from "../../../interaction";
-import { AuthService } from "../../../../services/auth";
+import { AuthService, PrioService } from "@vesa-gg/core";
 import { AlertService } from "../../../../services/alert";
-import { PrioService } from "../../../../services/prio";
 
 export class ExpungePrioCommand extends AdminCommand {
   constructor(

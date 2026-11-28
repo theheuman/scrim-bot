@@ -7,11 +7,10 @@ import {
 } from "discord.js";
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../../../src/commands/interaction";
-import { AuthService } from "../../../../../src/services/auth";
-import { BanService } from "../../../../../src/services/ban";
 import { ExpungeBanCommand } from "../../../../../src/commands/scrims/admin/bans/expunge-ban";
 import { AlertService } from "../../../../../src/services/alert";
 import { provideMagickalMock } from "../../../../mocks/magickal-mock";
+import { AuthService, BanService } from "@vesa-gg/core";
 
 describe("Expunge ban", () => {
   // this is supposed to be a Snowflake but I don't want to mock it strings work just fine

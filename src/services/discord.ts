@@ -1,12 +1,16 @@
 import { Client } from "discord.js";
 import { appConfig } from "../config";
-import { StaticValueService } from "./static-values";
-import { Scrim } from "../models/Scrims";
+import {
+  StaticValueService,
+  Scrim,
+  ScrimNotifier,
+  formatDateForDiscord,
+  formatTimeForDiscord,
+} from "@vesa-gg/core";
 import { replaceScrimVariables } from "../utility/utility";
 import { ForumThreadChannel } from "discord.js/typings";
-import { formatDateForDiscord, formatTimeForDiscord } from "../utility/time";
 
-export class DiscordService {
+export class DiscordService implements ScrimNotifier {
   constructor(
     private client: Client,
     private staticValueService: StaticValueService,

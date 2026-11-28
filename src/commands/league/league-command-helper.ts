@@ -1,5 +1,5 @@
 import { User } from "discord.js";
-import { OverstatService } from "../../services/overstat";
+import { OverstatService } from "@vesa-gg/core";
 
 export class LeagueCommandHelper {
   // throws if provided link is illegal or if provided link does not match link for that user in db, otherwise returns valid link, if "none" provided attempts to fetch from db. Sends undefined if it can't fetch it

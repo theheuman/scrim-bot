@@ -1,15 +1,15 @@
 import { MemberCommand } from "../command";
 import { CustomInteraction } from "../interaction";
 import { isGuildMember } from "../../utility/utility";
-import { OverstatService } from "../../services/overstat";
-import { LeagueService } from "../../services/league";
-import { AlertService } from "../../services/alert";
 import {
+  OverstatService,
+  LeagueService,
   PlayerRank,
   Platform,
   SheetsPlayer,
   VesaDivision,
-} from "../../models/league-models";
+} from "@vesa-gg/core";
+import { AlertService } from "../../services/alert";
 import { LeagueCommandHelper } from "./league-command-helper";
 
 export class LeagueSignupCommand extends MemberCommand {

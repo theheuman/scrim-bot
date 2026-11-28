@@ -1,3 +1,4 @@
+import { memberRoleIds } from "../utility/utility";
 import { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
 import {
   CustomInteraction,
@@ -5,10 +6,13 @@ import {
   SlashCommandOption,
   NumberOptionConfig,
 } from "./interaction";
-import { AuthService } from "../services/auth";
+import {
+  AuthService,
+  formatDateForDiscord,
+  formatTimeForDiscord,
+} from "@vesa-gg/core";
 import { AlertService } from "../services/alert";
 import { ApplicationCommandOptionAllowedChannelTypes } from "@discordjs/builders";
-import { formatDateForDiscord, formatTimeForDiscord } from "../utility/time";
 
 type DiscordGetterMethods =
   | "getString"
@@ -306,7 +310,9 @@ export abstract class AdminCommand extends Command {
 
   async childExecute(interaction: CustomInteraction) {
     await interaction.invisibleReply("Checking if user is authorized");
-    if (!(await this.authService.memberIsAdmin(interaction.member))) {
+    if (
+      !(await this.authService.memberIsAdmin(memberRoleIds(interaction.member)))
+    ) {
       await interaction.editReply("User calling command is not authorized");
       return;
     }

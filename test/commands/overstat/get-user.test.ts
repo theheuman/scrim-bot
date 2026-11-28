@@ -2,16 +2,13 @@ import {
   InteractionEditReplyOptions,
   Message,
   MessagePayload,
-  User,
 } from "discord.js";
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../src/commands/interaction";
-import { OverstatService } from "../../../src/services/overstat";
-import { AuthService } from "../../../src/services/auth";
 import { AlertService } from "../../../src/services/alert";
 import { GetUserCommand } from "../../../src/commands/overstat/get-user";
-import { Player } from "../../../src/models/Player";
 import { provideMagickalMock } from "../../mocks/magickal-mock";
+import { OverstatService, AuthService, Player } from "@vesa-gg/core";
 
 describe("Get user", () => {
   let basicInteraction: CustomInteraction;
@@ -44,7 +41,10 @@ describe("Get user", () => {
         getString: () => "https://overstat.gg/player/12345/overview",
       },
       user: { id: "discord command user id" },
-      member: { id: "discord member id" },
+      member: {
+        id: "discord member id",
+        roles: { cache: [{ id: "discord member id" }] },
+      },
       editReply: jest.fn(),
       invisibleReply: jest.fn(),
     } as unknown as CustomInteraction;
@@ -57,8 +57,8 @@ describe("Get user", () => {
     getPlayerSpy.mockClear();
     jest
       .spyOn(mockAuthService, "memberIsAdmin")
-      .mockImplementation((member) =>
-        Promise.resolve(member.id === "discord admin id"),
+      .mockImplementation((roleIds) =>
+        Promise.resolve(roleIds.includes("discord admin id")),
       );
   });
 

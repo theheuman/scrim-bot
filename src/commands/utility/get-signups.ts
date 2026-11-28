@@ -1,7 +1,5 @@
 import { CustomInteraction } from "../interaction";
-import { StaticValueService } from "../../services/static-values";
-import { ScrimSignup } from "../../models/Scrims";
-import { SignupService } from "../../services/signups";
+import { StaticValueService, ScrimSignup, SignupService } from "@vesa-gg/core";
 
 export class GetSignupsHelper {
   static async getSignupsForChannel(

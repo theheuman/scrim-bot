@@ -7,14 +7,17 @@ import {
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../../src/commands/interaction";
 import { CurrentPositionCommand } from "../../../../src/commands/scrims/signup/current-position";
-import { StaticValueService } from "../../../../src/services/static-values";
-import { ScrimType, ScrimSignup } from "../../../../src/models/Scrims";
 import { GetSignupsHelper } from "../../../../src/commands/utility/get-signups";
-import { Player } from "../../../../src/models/Player";
-import { SignupService } from "../../../../src/services/signups";
-import { ScrimService } from "../../../../src/services/scrim-service";
 import { AlertService } from "../../../../src/services/alert";
 import { provideMagickalMock } from "../../../mocks/magickal-mock";
+import {
+  StaticValueService,
+  ScrimType,
+  ScrimSignup,
+  Player,
+  SignupService,
+  ScrimService,
+} from "@vesa-gg/core";
 
 describe("Get current position", () => {
   let basicInteraction: CustomInteraction;

@@ -19,7 +19,7 @@ import {
   TextBasedChannel,
   User,
 } from "discord.js";
-import { parseDate } from "../utility/time";
+import { parseDate } from "@vesa-gg/core";
 import { isGuildMember } from "../utility/utility";
 import { InteractionDeferReplyOptions } from "discord.js/typings";
 

@@ -1,8 +1,6 @@
 import { AdminCommand } from "../../../command";
 import { CustomInteraction } from "../../../interaction";
-import { PrioService } from "../../../../services/prio";
-import { setEasternHours } from "../../../../utility/time";
-import { AuthService } from "../../../../services/auth";
+import { PrioService, setEasternHours, AuthService } from "@vesa-gg/core";
 import { AlertService } from "../../../../services/alert";
 
 export class AddPrioCommand extends AdminCommand {

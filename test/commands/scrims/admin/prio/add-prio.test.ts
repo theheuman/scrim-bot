@@ -10,10 +10,9 @@ import {
 import SpyInstance = jest.SpyInstance;
 import { AddPrioCommand } from "../../../../../src/commands/scrims/admin/prio/add-prio";
 import { CustomInteraction } from "../../../../../src/commands/interaction";
-import { AuthService } from "../../../../../src/services/auth";
 import { AlertService } from "../../../../../src/services/alert";
-import { PrioService } from "../../../../../src/services/prio";
 import { provideMagickalMock } from "../../../../mocks/magickal-mock";
+import { AuthService, PrioService, DiscordUserRef } from "@vesa-gg/core";
 
 describe("Add prio", () => {
   // this is supposed to be a Snowflake but I don't want to mock it strings work just fine
@@ -21,17 +20,7 @@ describe("Add prio", () => {
   let basicInteraction: CustomInteraction;
   let singleUserInteraction: CustomInteraction;
 
-  let setPlayerPrioSpy: SpyInstance<
-    Promise<string[]>,
-    [
-      prioUsers: User[],
-      startDate: Date,
-      endDate: Date,
-      amount: number,
-      reason: string,
-    ],
-    string
-  >;
+  let setPlayerPrioSpy: jest.SpiedFunction<PrioService["setPlayerPrio"]>;
   let member: GuildMember;
   const supreme: User = { displayName: "Supreme", id: "1" } as unknown as User;
   let editReplySpy: SpyInstance<
@@ -138,7 +127,7 @@ describe("Add prio", () => {
 
     setPlayerPrioSpy.mockImplementation(
       (
-        prioUsers: User[],
+        prioUsers: DiscordUserRef[],
         _: Date,
         __: Date,
         amount: number,
@@ -164,7 +153,7 @@ describe("Add prio", () => {
   it("Should add prio to multiple users", async () => {
     setPlayerPrioSpy.mockImplementation(
       (
-        prioUsers: User[],
+        prioUsers: DiscordUserRef[],
         _: Date,
         __: Date,
         amount: number,

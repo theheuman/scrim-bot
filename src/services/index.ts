@@ -1,24 +1,39 @@
-import { nhostDb } from "../db/nhost.db";
-import { RosterService } from "./rosters";
-import { SignupService } from "./signups";
-import { ScrimService } from "./scrim-service";
-import { OverstatService } from "./overstat";
-import { PrioService } from "./prio";
-import { AuthService } from "./auth";
-import { StaticValueService } from "./static-values";
+import {
+  NhostDb,
+  RosterService,
+  SignupService,
+  ScrimService,
+  OverstatService,
+  PrioService,
+  AuthService,
+  StaticValueService,
+  BanService,
+  HuggingFaceService,
+  LeagueService,
+  LeagueSheetRepository,
+  LeagueDbRepository,
+  MirrorLeagueRepository,
+  MmrService,
+} from "@vesa-gg/core";
 import { DiscordService } from "./discord";
 import { client } from "../Client";
-import { BanService } from "./ban";
-import { HuggingFaceService } from "./hugging-face";
-import { LeagueService } from "./league";
-import { LeagueSheetRepository } from "../repositories/league-sheet.repository";
-import { LeagueDbRepository } from "../repositories/league-db.repository";
-import { MirrorLeagueRepository } from "../repositories/mirror-league.repository";
-import { MmrService } from "./mmr";
 import { AlertService } from "./alert";
+import { appConfig } from "../config";
 
-// This file creates all the singleton services
-export const huggingFaceService = new HuggingFaceService();
+// This file creates all the singleton services.
+//
+// @vesa-gg/core no longer exports a side-effecting `nhostDb` singleton (a
+// library shouldn't reach into global config on import), so we instantiate
+// it explicitly here with this app's own config.
+const nhostDb = new NhostDb(
+  appConfig.nhost.adminSecret,
+  appConfig.nhost.region,
+  appConfig.nhost.subdomain,
+);
+
+export const huggingFaceService = new HuggingFaceService(
+  appConfig.huggingFaceToken,
+);
 export const overstatService = new OverstatService(nhostDb);
 export const staticValueService = new StaticValueService(nhostDb);
 
@@ -55,6 +70,7 @@ export const signupsService = new SignupService(
   scrimService,
   alertService,
   staticValueService,
+  appConfig.lobbySize,
 );
 export const rosterService = new RosterService(
   nhostDb,

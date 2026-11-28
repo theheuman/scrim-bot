@@ -1,13 +1,14 @@
+import { toActor } from "../../../utility/utility";
 import { MemberCommand } from "../../command";
 import { CustomInteraction } from "../../interaction";
-import { RosterService } from "../../../services/rosters";
-import { AlertService } from "../../../services/alert";
-import { StaticValueService } from "../../../services/static-values";
 import {
+  RosterService,
+  StaticValueService,
   buildOverstatWarningMessage,
-  isGuildMember,
-} from "../../../utility/utility";
-import { ScrimSignup } from "../../../models/Scrims";
+  ScrimSignup,
+} from "@vesa-gg/core";
+import { AlertService } from "../../../services/alert";
+import { isGuildMember } from "../../../utility/utility";
 
 export class SubPlayerCommand extends MemberCommand {
   inputNames = {
@@ -53,7 +54,7 @@ export class SubPlayerCommand extends MemberCommand {
     let team: ScrimSignup;
     try {
       team = await this.rosterService.replaceTeammate(
-        interaction.member,
+        toActor(interaction.member),
         interaction.channelId,
         teamName,
         playerToRemove,

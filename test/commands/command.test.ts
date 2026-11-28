@@ -9,7 +9,7 @@ import {
 } from "discord.js";
 import SpyInstance = jest.SpyInstance;
 import { MockAdminCommand, MockMemberCommand } from "../mocks/command.mock";
-import { AuthService } from "../../src/services/auth";
+import { AuthService } from "@vesa-gg/core";
 import { AlertService } from "../../src/services/alert";
 import { provideMagickalMock } from "../mocks/magickal-mock";
 import { CustomInteraction } from "../../src/commands/interaction";
@@ -53,8 +53,8 @@ describe("abstract command", () => {
 
     member = {
       id: "authorized",
-      roles: {},
-    } as GuildMember;
+      roles: { cache: [{ id: "authorized" }] },
+    } as unknown as GuildMember;
 
     basicInteraction = {
       invisibleReply: jest.fn(),
@@ -88,8 +88,8 @@ describe("abstract command", () => {
       options: {},
       member: {
         id: "unauthorized",
-        roles: {},
-      } as GuildMember,
+        roles: { cache: [{ id: "unauthorized" }] },
+      } as unknown as GuildMember,
     } as unknown as ChatInputCommandInteraction;
   });
 
@@ -98,8 +98,8 @@ describe("abstract command", () => {
 
     jest
       .spyOn(authMock, "memberIsAdmin")
-      .mockImplementation((member) =>
-        Promise.resolve(member.id === "authorized"),
+      .mockImplementation((roleIds) =>
+        Promise.resolve(roleIds.includes("authorized")),
       );
   });
 

@@ -8,7 +8,7 @@ import {
 } from "discord.js";
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../../src/commands/interaction";
-import { RosterService } from "../../../../src/services/rosters";
+import { RosterService } from "@vesa-gg/core";
 import { ChangeTeamNameCommand } from "../../../../src/commands/scrims/signup/change-team-name";
 import { AlertService } from "../../../../src/services/alert";
 import { provideMagickalMock } from "../../../mocks/magickal-mock";
@@ -26,15 +26,8 @@ describe("Change team name", () => {
     [options: string | InteractionEditReplyOptions | MessagePayload],
     string
   >;
-  let rosterServiceChangeNameSpy: SpyInstance<
-    Promise<void>,
-    [
-      member: GuildMember,
-      discordChannelId: string,
-      oldTeamName: string,
-      newTeamName: string,
-    ],
-    string
+  let rosterServiceChangeNameSpy: jest.SpiedFunction<
+    RosterService["changeTeamName"]
   >;
 
   let command: ChangeTeamNameCommand;
@@ -43,11 +36,13 @@ describe("Change team name", () => {
 
   beforeAll(() => {
     member = {
-      roles: {},
+      id: "memberId",
+      displayName: "TheHeuman",
+      roles: { cache: [{ id: "roleId" }] },
       user: {
         username: "TheHeuman",
       },
-    } as GuildMember;
+    } as unknown as GuildMember;
     basicInteraction = {
       member,
       channelId: "forum thread id",
@@ -80,7 +75,7 @@ describe("Change team name", () => {
   it("Should change team name", async () => {
     await command.run(basicInteraction);
     expect(rosterServiceChangeNameSpy).toHaveBeenCalledWith(
-      member,
+      { id: "memberId", displayName: "TheHeuman", roleIds: ["roleId"] },
       "forum thread id",
       "old team name",
       "new team name",
