@@ -6,7 +6,7 @@ import {
 } from "discord.js";
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../../../src/commands/interaction";
-import { AuthService } from "../../../../../src/services/auth";
+import { AuthService } from "@vesa-gg/core";
 import { RemoveAdminRoleCommand } from "../../../../../src/commands/scrims/admin/roles/remove-admin-role";
 import { AlertService } from "../../../../../src/services/alert";
 import { provideMagickalMock } from "../../../../mocks/magickal-mock";

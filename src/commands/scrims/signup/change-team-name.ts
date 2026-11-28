@@ -1,6 +1,7 @@
+import { toActor } from "../../../utility/utility";
 import { CustomInteraction } from "../../interaction";
 import { MemberCommand } from "../../command";
-import { RosterService } from "../../../services/rosters";
+import { RosterService } from "@vesa-gg/core";
 import { AlertService } from "../../../services/alert";
 import { isGuildMember } from "../../../utility/utility";
 
@@ -48,7 +49,7 @@ export class ChangeTeamNameCommand extends MemberCommand {
 
     try {
       await this.rosterService.changeTeamName(
-        interaction.member,
+        toActor(interaction.member),
         interaction.channelId,
         oldName,
         newName,

@@ -1,8 +1,7 @@
 import { AdminCommand } from "../../../command";
 import { CustomInteraction } from "../../../interaction";
-import { AuthService } from "../../../../services/auth";
+import { AuthService, BanService } from "@vesa-gg/core";
 import { AlertService } from "../../../../services/alert";
-import { BanService } from "../../../../services/ban";
 
 export class ExpungeBanCommand extends AdminCommand {
   constructor(

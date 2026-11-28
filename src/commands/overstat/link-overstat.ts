@@ -1,9 +1,8 @@
+import { memberRoleIds } from "../../utility/utility";
 import { MemberCommand } from "../command";
 import { CustomInteraction } from "../interaction";
-import { OverstatService } from "../../services/overstat";
-import { AuthService } from "../../services/auth";
+import { OverstatService, AuthService } from "@vesa-gg/core";
 import { AlertService } from "../../services/alert";
-import { GuildMember } from "discord.js";
 
 export class LinkOverstatCommand extends MemberCommand {
   inputNames = {
@@ -41,7 +40,7 @@ export class LinkOverstatCommand extends MemberCommand {
       if (
         tryingToAssignSomeoneElse &&
         !(await this.authService.memberIsAdmin(
-          interaction.member as GuildMember,
+          memberRoleIds(interaction.member),
         ))
       ) {
         await interaction.editReply(

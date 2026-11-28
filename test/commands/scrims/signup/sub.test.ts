@@ -10,12 +10,9 @@ import {
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../../src/commands/interaction";
 import { SubPlayerCommand } from "../../../../src/commands/scrims/signup/sub-player";
-import { RosterService } from "../../../../src/services/rosters";
 import { AlertService } from "../../../../src/services/alert";
-import { StaticValueService } from "../../../../src/services/static-values";
 import { provideMagickalMock } from "../../../mocks/magickal-mock";
-import { ScrimSignup } from "../../../../src/models/Scrims";
-import { Player } from "../../../../src/models/Player";
+import { RosterService, StaticValueService, Player } from "@vesa-gg/core";
 
 describe("Sub player", () => {
   let basicInteraction: CustomInteraction;
@@ -35,17 +32,7 @@ describe("Sub player", () => {
     [reply: string | InteractionReplyOptions | MessagePayload],
     string
   >;
-  let replaceTeammateSpy: SpyInstance<
-    Promise<ScrimSignup>,
-    [
-      member: GuildMember,
-      channelId: string,
-      teamName: string,
-      oldPlayer: User,
-      newPlayer: User,
-    ],
-    string
-  >;
+  let replaceTeammateSpy: jest.SpiedFunction<RosterService["replaceTeammate"]>;
 
   let command: SubPlayerCommand;
 
@@ -64,11 +51,13 @@ describe("Sub player", () => {
 
   beforeAll(() => {
     member = {
-      roles: {},
+      id: "memberId",
+      displayName: "TheHeuman",
+      roles: { cache: [{ id: "roleId" }] },
       user: {
         username: "TheHeuman",
       },
-    } as GuildMember;
+    } as unknown as GuildMember;
     basicInteraction = {
       member,
       channelId: "forum thread id",
@@ -123,7 +112,7 @@ describe("Sub player", () => {
   it("Should replace player", async () => {
     await command.run(basicInteraction);
     expect(replaceTeammateSpy).toHaveBeenCalledWith(
-      member,
+      { id: "memberId", displayName: "TheHeuman", roleIds: ["roleId"] },
       "forum thread id",
       "team name",
       player1,

@@ -7,13 +7,11 @@ import {
 } from "discord.js";
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../../../src/commands/interaction";
-import { AuthService } from "../../../../../src/services/auth";
 import { ComputeScrimCommand } from "../../../../../src/commands/scrims/admin/scrim-crud/compute-scrim";
-import { ScrimService } from "../../../../../src/services/scrim-service";
 import { AlertService } from "../../../../../src/services/alert";
 import { DiscordService } from "../../../../../src/services/discord";
-import { OverstatService } from "../../../../../src/services/overstat";
 import { provideMagickalMock } from "../../../../mocks/magickal-mock";
+import { AuthService, ScrimService, OverstatService } from "@vesa-gg/core";
 
 describe("Compute scrim", () => {
   let basicInteraction: CustomInteraction;

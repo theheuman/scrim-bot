@@ -1,5 +1,5 @@
 import { AdminCommand } from "../../command";
-import { AuthService } from "../../../services/auth";
+import { AuthService } from "@vesa-gg/core";
 import { AlertService } from "../../../services/alert";
 import { CustomInteraction } from "../../interaction";
 

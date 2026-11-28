@@ -6,11 +6,10 @@ import {
 } from "discord.js";
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../../../src/commands/interaction";
-import { AuthService } from "../../../../../src/services/auth";
 import { AddAdminRoleCommand } from "../../../../../src/commands/scrims/admin/roles/add-admin-role";
 import { AlertService } from "../../../../../src/services/alert";
 import { provideMagickalMock } from "../../../../mocks/magickal-mock";
-import { DiscordRole } from "../../../../../src/models/Role";
+import { AuthService, DiscordRole } from "@vesa-gg/core";
 
 describe("Add admin role", () => {
   let basicInteraction: CustomInteraction;

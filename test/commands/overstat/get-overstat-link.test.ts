@@ -1,14 +1,11 @@
 import {
   InteractionEditReplyOptions,
-  InteractionReplyOptions,
   Message,
   MessagePayload,
-  User,
 } from "discord.js";
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../src/commands/interaction";
-import { OverstatService } from "../../../src/services/overstat";
-import { AuthService } from "../../../src/services/auth";
+import { OverstatService, AuthService } from "@vesa-gg/core";
 import { AlertService } from "../../../src/services/alert";
 import { GetOverstatCommand } from "../../../src/commands/overstat/get-overstat";
 import { provideMagickalMock } from "../../mocks/magickal-mock";
@@ -16,7 +13,7 @@ import { provideMagickalMock } from "../../mocks/magickal-mock";
 describe("Get overstat", () => {
   let basicInteraction: CustomInteraction;
 
-  let getOverstatSpy: SpyInstance<Promise<string>, [user: User], string>;
+  let getOverstatSpy: jest.SpiedFunction<OverstatService["getPlayerOverstat"]>;
   let editReplySpy: SpyInstance<
     Promise<Message<boolean>>,
     [reply: string | InteractionEditReplyOptions | MessagePayload],
@@ -40,7 +37,10 @@ describe("Get overstat", () => {
         getUser: () => null,
       },
       user: { id: "discord command user id" },
-      member: { id: "discord member id" },
+      member: {
+        id: "discord member id",
+        roles: { cache: [{ id: "discord member id" }] },
+      },
       editReply: jest.fn(),
       invisibleReply: jest.fn(),
     } as unknown as CustomInteraction;
@@ -53,8 +53,8 @@ describe("Get overstat", () => {
     getOverstatSpy.mockClear();
     jest
       .spyOn(mockAuthService, "memberIsAdmin")
-      .mockImplementation((member) =>
-        Promise.resolve(member.id === "discord admin id"),
+      .mockImplementation((roleIds) =>
+        Promise.resolve(roleIds.includes("discord admin id")),
       );
   });
 
@@ -78,7 +78,10 @@ describe("Get overstat", () => {
         }),
       },
       user: { id: "discord command user id" },
-      member: { id: "discord command user id" },
+      member: {
+        id: "discord command user id",
+        roles: { cache: [{ id: "discord command user id" }] },
+      },
       invisibleReply: jest.fn(),
       editReply: jest.fn(),
     } as unknown as CustomInteraction;
@@ -105,7 +108,10 @@ describe("Get overstat", () => {
         }),
       },
       user: { id: "discord command user id" },
-      member: { id: "discord admin id" },
+      member: {
+        id: "discord admin id",
+        roles: { cache: [{ id: "discord admin id" }] },
+      },
       invisibleReply: jest.fn(),
       editReply: jest.fn(),
     } as unknown as CustomInteraction;
@@ -145,7 +151,10 @@ describe("Get overstat", () => {
           getString: () => "overstat link",
         },
         user: { id: "discord command user id" },
-        member: { id: "discord member id" },
+        member: {
+          id: "discord member id",
+          roles: { cache: [{ id: "discord member id" }] },
+        },
         editReply: jest.fn(),
         invisibleReply: jest.fn(),
       } as unknown as CustomInteraction;

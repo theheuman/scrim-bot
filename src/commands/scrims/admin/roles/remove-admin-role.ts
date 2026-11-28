@@ -1,6 +1,6 @@
 import { AdminCommand } from "../../../command";
 import { CustomInteraction } from "../../../interaction";
-import { AuthService } from "../../../../services/auth";
+import { AuthService } from "@vesa-gg/core";
 import { AlertService } from "../../../../services/alert";
 
 export class RemoveAdminRoleCommand extends AdminCommand {

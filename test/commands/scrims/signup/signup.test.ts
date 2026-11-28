@@ -10,13 +10,17 @@ import {
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../../src/commands/interaction";
 import { SignupCommand } from "../../../../src/commands/scrims/signup/sign-up";
-import { ScrimType, Scrim, ScrimSignup } from "../../../../src/models/Scrims";
-import { PrioService } from "../../../../src/services/prio";
-import { SignupService } from "../../../../src/services/signups";
-import { ScrimService } from "../../../../src/services/scrim-service";
 import { AlertService } from "../../../../src/services/alert";
-import { StaticValueService } from "../../../../src/services/static-values";
 import { provideMagickalMock } from "../../../mocks/magickal-mock";
+import {
+  ScrimType,
+  Scrim,
+  ScrimSignup,
+  PrioService,
+  SignupService,
+  ScrimService,
+  StaticValueService,
+} from "@vesa-gg/core";
 
 describe("Sign up", () => {
   let basicInteraction: CustomInteraction;
@@ -35,24 +39,21 @@ describe("Sign up", () => {
     [reply: string | InteractionReplyOptions | MessagePayload],
     string
   >;
-  let signupAddTeamSpy: SpyInstance<
-    Promise<ScrimSignup>,
-    [
-      discordChannelID: string,
-      teamName: string,
-      commandUser: GuildMember,
-      players: User[],
-    ],
-    any
-  >;
+  let signupAddTeamSpy: jest.SpiedFunction<SignupService["addTeam"]>;
 
   let command: SignupCommand;
 
   const signupMember = {
     displayName: "Signup User",
     id: "signupPlayerId",
-    roles: {},
-  } as GuildMember;
+    roles: { cache: [{ id: "roleId" }] },
+  } as unknown as GuildMember;
+
+  const signupActor = {
+    id: "signupPlayerId",
+    displayName: "Signup User",
+    roleIds: ["roleId"],
+  };
 
   const mockScrimSignups = provideMagickalMock(SignupService);
   const mockPrioService = provideMagickalMock(PrioService);
@@ -152,7 +153,7 @@ describe("Sign up", () => {
     expect(signupAddTeamSpy).toHaveBeenCalledWith(
       "forum thread id",
       "team name",
-      signupMember,
+      signupActor,
       signupPlayers,
     );
     expect(followUpSpy).toHaveBeenCalledWith(
@@ -194,7 +195,7 @@ describe("Sign up", () => {
     expect(signupAddTeamSpy).toHaveBeenCalledWith(
       "forum thread id",
       "team name",
-      signupMember,
+      signupActor,
       signupPlayers,
     );
     expect(followUpSpy).toHaveBeenCalledWith(
@@ -264,7 +265,7 @@ describe("Sign up", () => {
     expect(signupAddTeamSpy).toHaveBeenCalledWith(
       "forum thread id",
       "team name",
-      signupMember,
+      signupActor,
       signupPlayers,
     );
     expect(followUpSpy).toHaveBeenCalledWith(

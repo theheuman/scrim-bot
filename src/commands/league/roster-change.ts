@@ -1,11 +1,14 @@
 import { MemberCommand } from "../command";
 import { CustomInteraction } from "../interaction";
-import { isGuildMember, omitKey } from "../../utility/utility";
-import { OverstatService } from "../../services/overstat";
-import { VesaDivision } from "../../models/league-models";
+import { isGuildMember } from "../../utility/utility";
+import {
+  OverstatService,
+  VesaDivision,
+  LeagueService,
+  StaticValueService,
+  omitKey,
+} from "@vesa-gg/core";
 import { LeagueCommandHelper } from "./league-command-helper";
-import { LeagueService } from "../../services/league";
-import { StaticValueService } from "../../services/static-values";
 import { AlertService } from "../../services/alert";
 
 export class RosterChangeCommand extends MemberCommand {

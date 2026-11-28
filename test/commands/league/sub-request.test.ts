@@ -12,10 +12,10 @@ import { LeagueSubRequestCommand } from "../../../src/commands/league/sub-reques
 import {
   getPlayerOverstatUrl,
   OverstatService,
-} from "../../../src/services/overstat";
-import { LeagueService } from "../../../src/services/league";
-import { DB } from "../../../src/db/db";
-import { StaticValueService } from "../../../src/services/static-values";
+  LeagueService,
+  DB,
+  StaticValueService,
+} from "@vesa-gg/core";
 import { AlertService } from "../../../src/services/alert";
 import { provideMagickalMock } from "../../mocks/magickal-mock";
 
@@ -32,7 +32,9 @@ describe("Sub request", () => {
     string
   >;
   let subRequestSpy: SpyInstance;
-  let getPlayerOverstatSpy: SpyInstance<Promise<string>, [user: User], string>;
+  let getPlayerOverstatSpy: jest.SpiedFunction<
+    OverstatService["getPlayerOverstat"]
+  >;
 
   let command: LeagueSubRequestCommand;
   let staticCommandUsedJustForInputNames: LeagueSubRequestCommand;

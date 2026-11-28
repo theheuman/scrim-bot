@@ -1,8 +1,8 @@
 import { Client } from "discord.js";
+import { AlertSink, StaticValueService } from "@vesa-gg/core";
 import { appConfig } from "../config";
-import { StaticValueService } from "./static-values";
 
-export class AlertService {
+export class AlertService implements AlertSink {
   constructor(
     private client: Client,
     private staticValueService: StaticValueService,

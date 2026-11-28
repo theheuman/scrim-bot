@@ -8,7 +8,7 @@ import {
 } from "discord.js";
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../../src/commands/interaction";
-import { RosterService } from "../../../../src/services/rosters";
+import { RosterService } from "@vesa-gg/core";
 import { DropoutCommand } from "../../../../src/commands/scrims/signup/droput-scrims";
 import { AlertService } from "../../../../src/services/alert";
 import { provideMagickalMock } from "../../../mocks/magickal-mock";
@@ -26,11 +26,7 @@ describe("Drop out name", () => {
     [options: string | InteractionEditReplyOptions | MessagePayload],
     string
   >;
-  let removeTeamSpy: SpyInstance<
-    Promise<void>,
-    [member: GuildMember, discordChannelId: string, teamName: string],
-    string
-  >;
+  let removeTeamSpy: jest.SpiedFunction<RosterService["removeSignup"]>;
 
   let command: DropoutCommand;
 
@@ -38,11 +34,13 @@ describe("Drop out name", () => {
 
   beforeAll(() => {
     member = {
-      roles: {},
+      id: "memberId",
+      displayName: "TheHeuman",
+      roles: { cache: [{ id: "roleId" }] },
       user: {
         username: "TheHeuman",
       },
-    } as GuildMember;
+    } as unknown as GuildMember;
     basicInteraction = {
       member,
       channelId: "forum thread id",
@@ -71,7 +69,7 @@ describe("Drop out name", () => {
   it("Should dropout", async () => {
     await command.run(basicInteraction);
     expect(removeTeamSpy).toHaveBeenCalledWith(
-      member,
+      { id: "memberId", displayName: "TheHeuman", roleIds: ["roleId"] },
       "forum thread id",
       "team name",
     );

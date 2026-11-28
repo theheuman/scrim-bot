@@ -1,7 +1,8 @@
+import { toActor } from "../../../utility/utility";
 import { isGuildMember } from "../../../utility/utility";
 import { MemberCommand } from "../../command";
 import { CustomInteraction } from "../../interaction";
-import { RosterService } from "../../../services/rosters";
+import { RosterService } from "@vesa-gg/core";
 import { AlertService } from "../../../services/alert";
 
 export class DropoutCommand extends MemberCommand {
@@ -35,7 +36,7 @@ export class DropoutCommand extends MemberCommand {
 
     try {
       await this.rosterService.removeSignup(
-        interaction.member,
+        toActor(interaction.member),
         channelId as string,
         teamName as string,
       );

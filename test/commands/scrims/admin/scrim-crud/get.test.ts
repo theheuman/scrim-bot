@@ -11,15 +11,17 @@ import {
 } from "discord.js";
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../../../src/commands/interaction";
-import { AuthService } from "../../../../../src/services/auth";
 import { GetSignupsCommand } from "../../../../../src/commands/scrims/admin/scrim-crud/get-signups";
-import { ScrimSignup } from "../../../../../src/models/Scrims";
-import { StaticValueService } from "../../../../../src/services/static-values";
-import { SignupService } from "../../../../../src/services/signups";
-import { MmrService } from "../../../../../src/services/mmr";
 import { AlertService } from "../../../../../src/services/alert";
 import { provideMagickalMock } from "../../../../mocks/magickal-mock";
 import * as fs from "node:fs";
+import {
+  AuthService,
+  ScrimSignup,
+  StaticValueService,
+  SignupService,
+  MmrService,
+} from "@vesa-gg/core";
 
 jest.mock("node:fs", () => ({
   writeFileSync: jest.fn(),

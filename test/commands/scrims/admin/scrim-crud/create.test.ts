@@ -8,13 +8,15 @@ import {
 import SpyInstance = jest.SpyInstance;
 import { CustomInteraction } from "../../../../../src/commands/interaction";
 import { CreateScrimCommand } from "../../../../../src/commands/scrims/admin/scrim-crud/create-scrim";
-import { AuthService } from "../../../../../src/services/auth";
 import { AlertService } from "../../../../../src/services/alert";
-import { StaticValueService } from "../../../../../src/services/static-values";
 import { ChannelType } from "discord-api-types/v10";
-import { ScrimService } from "../../../../../src/services/scrim-service";
-import { ScrimType } from "../../../../../src/models/Scrims";
 import { provideMagickalMock } from "../../../../mocks/magickal-mock";
+import {
+  AuthService,
+  StaticValueService,
+  ScrimService,
+  ScrimType,
+} from "@vesa-gg/core";
 
 describe("Create scrim", () => {
   let basicInteraction: CustomInteraction;

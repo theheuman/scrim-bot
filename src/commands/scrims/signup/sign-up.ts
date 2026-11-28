@@ -1,16 +1,17 @@
 import { MemberCommand } from "../../command";
 import { CustomInteraction } from "../../interaction";
-import { SignupService } from "../../../services/signups";
 import {
+  SignupService,
   buildOverstatWarningMessage,
-  isGuildMember,
-} from "../../../utility/utility";
-import { ScrimType, ScrimSignup } from "../../../models/Scrims";
-import { Player } from "../../../models/Player";
-import { PrioService } from "../../../services/prio";
-import { ScrimService } from "../../../services/scrim-service";
+  ScrimType,
+  ScrimSignup,
+  Player,
+  PrioService,
+  ScrimService,
+  StaticValueService,
+} from "@vesa-gg/core";
+import { isGuildMember, toActor } from "../../../utility/utility";
 import { AlertService } from "../../../services/alert";
-import { StaticValueService } from "../../../services/static-values";
 
 export class SignupCommand extends MemberCommand {
   constructor(
@@ -53,7 +54,7 @@ export class SignupCommand extends MemberCommand {
       signup = await this.signupService.addTeam(
         channelId as string,
         teamName,
-        signupPlayer,
+        toActor(signupPlayer),
         [player1, player2, player3],
       );
       await interaction.followUp(

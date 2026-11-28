@@ -12,7 +12,7 @@ import {
   RoleResolvable,
 } from "discord.js";
 import { RoleAssignmentCommand } from "../../../../src/commands/league/admin/role-assign";
-import { AuthService } from "../../../../src/services/auth";
+import { AuthService } from "@vesa-gg/core";
 import { AlertService } from "../../../../src/services/alert";
 import { provideMagickalMock } from "../../../mocks/magickal-mock";
 
