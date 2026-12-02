@@ -1,5 +1,7 @@
-#  VESA apex scrim bot
+# VESA Apex Discord bot
 A multipurpose bot to track scrim signups, low prio and player performance among other things
+
+[![Pull request build check](https://github.com/vesa-gg/discord-bot/actions/workflows/pr-check.yml/badge.svg)](https://github.com/vesa-gg/discord-bot/actions/workflows/pr-check.yml)
 
 ## Usage
 
@@ -77,7 +79,7 @@ They depend on services in the services/ directory
 
 ## Deploying
 
-The `main` branch is tracked by heroku and automatically deploys.
+The `main` branch of [vesa-gg/discord-bot](https://github.com/vesa-gg/discord-bot) is tracked by heroku (GitHub integration, automatic deploys) and automatically deploys.
 
 ### Test commands on a server
 
