@@ -26,6 +26,7 @@ import {
   leagueService,
   mmrService,
   alertService,
+  leagueSeasonService,
 } from "../services";
 import { LinkOverstatCommand } from "./overstat/link-overstat";
 import { GetOverstatCommand } from "./overstat/get-overstat";
@@ -37,6 +38,9 @@ import { GetUserCommand } from "./overstat/get-user";
 import { LeagueSubRequestCommand } from "./league/sub-request";
 import { RosterChangeCommand } from "./league/roster-change";
 import { RoleAssignmentCommand } from "./league/admin/role-assign";
+import { LeagueSeasonCreateCommand } from "./league/admin/season/league-season-create";
+import { LeagueSeasonStatusCommand } from "./league/admin/season/league-season-status";
+import { LeagueSeasonEditCommand } from "./league/admin/season/league-season-edit";
 
 export const commonCommands: Command[] = [
   // test commands
@@ -113,6 +117,9 @@ export const leagueCommands: Command[] = [
     staticValueService,
   ),
   new RoleAssignmentCommand(alertService, authService),
+  new LeagueSeasonCreateCommand(alertService, authService, leagueSeasonService),
+  new LeagueSeasonStatusCommand(alertService, authService, leagueSeasonService),
+  new LeagueSeasonEditCommand(alertService, authService, leagueSeasonService),
 ];
 
 export const commands: Command[] = [

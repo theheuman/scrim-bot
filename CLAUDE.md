@@ -15,7 +15,7 @@ src/
       admin/      # Admin-only commands (prio, bans, roles, scrim CRUD)
       signup/     # Member commands (signup, dropout, sub, etc.)
     league/
-      admin/      # League admin commands (role-assign)
+      admin/      # League admin commands (role-assign, season/ league-season-create|status|edit)
     overstat/     # Overstat linking and lookup commands
     utility/      # Ping, user info
     command.ts    # Abstract base classes: Command, AdminCommand, MemberCommand
@@ -135,7 +135,7 @@ Commands are organized into three groups in `src/commands/index.ts`:
 
 - **`commonCommands`** — relevant to both communities (ping, user info, overstat, role management).
 - **`scrimCommands`** — scrim-specific (signup, dropout, sub-player, change-team-name, prio, bans, scrim CRUD).
-- **`leagueCommands`** — league-specific (league-signup, roster-change, sub-request, role-assign).
+- **`leagueCommands`** — league-specific (league-signup, roster-change, sub-request, role-assign, league-season-create/status/edit).
 
 `deploy-commands.ts` deploys `commonCommands + scrimCommands` to the scrim guild and `commonCommands + leagueCommands` to the league guild.
 
@@ -185,7 +185,7 @@ Compound expressions:
 { operator: "or", expressions: [expr1, expr2] }
 ```
 
-**Known issue — GraphQL injection**: `createValueString` in `NhostDb` interpolates values directly into query strings without escaping. All current callers pass application-controlled values (UUIDs, ISO dates, enum strings), but the fix — escaping or parameterizing values — is outstanding. Do not pass raw user input through the query builder.
+**GraphQL injection — fixed in core**: since `@vesa-gg/core` 0.3.0, every value the query builder and `DB` methods interpolate goes through `gqlString()` (an escaped string literal). Still prefer the builder methods over hand-built `customQuery` strings, and run any value you interpolate yourself through `gqlString()`.
 
 **Known limitation — DB class size**: The single `DB` class mixes generic CRUD, domain-specific helpers, serverless function wrappers, and file operations. A future refactor should break it into domain-scoped interfaces (`ScrimDb`, `PlayerDb`, `LeagueDb`). See ADR-0007 for the full write-up.
 
