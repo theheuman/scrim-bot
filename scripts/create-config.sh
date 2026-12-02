@@ -25,6 +25,10 @@ warn_if_missing "GOOGLE_KEY_EMAIL" "default_key_email"
 warn_if_missing "GOOGLE_CLIENT_ID" "default_client_id"
 warn_if_missing "GOOGLE_KEY_CERT_URL" "default_key_cert_url"
 warn_if_missing "HUGGING_FACE_TOKEN" "default_hugging_face_token"
+warn_if_missing "GOOGLE_OAUTH_CLIENT_ID" "default_google_oauth_client_id"
+warn_if_missing "GOOGLE_OAUTH_CLIENT_SECRET" "default_google_oauth_client_secret"
+warn_if_missing "GOOGLE_OAUTH_REFRESH_TOKEN" "default_google_oauth_refresh_token"
+warn_if_missing "LEAGUE_SEASON_TEMPLATE_FOLDER_ID" "default_league_season_template_folder_id"
 
 cat > $config_file_location <<EOF
 {
@@ -43,7 +47,13 @@ cat > $config_file_location <<EOF
       "subdomain": "local",
       "region": "local"
     },
-    "huggingFaceToken": "${HUGGING_FACE_TOKEN}"
+    "huggingFaceToken": "${HUGGING_FACE_TOKEN}",
+    "google": {
+      "oauthClientId": "${GOOGLE_OAUTH_CLIENT_ID}",
+      "oauthClientSecret": "${GOOGLE_OAUTH_CLIENT_SECRET}",
+      "oauthRefreshToken": "${GOOGLE_OAUTH_REFRESH_TOKEN}",
+      "seasonTemplateFolderId": "${LEAGUE_SEASON_TEMPLATE_FOLDER_ID}"
+    }
   },
   "prod": {
     "lobbySize": ${LOBBY_SIZE},
@@ -60,7 +70,13 @@ cat > $config_file_location <<EOF
       "subdomain": "${NHOST_SUBDOMAIN}",
       "region": "${NHOST_REGION}"
     },
-    "huggingFaceToken": "${HUGGING_FACE_TOKEN}"
+    "huggingFaceToken": "${HUGGING_FACE_TOKEN}",
+    "google": {
+      "oauthClientId": "${GOOGLE_OAUTH_CLIENT_ID}",
+      "oauthClientSecret": "${GOOGLE_OAUTH_CLIENT_SECRET}",
+      "oauthRefreshToken": "${GOOGLE_OAUTH_REFRESH_TOKEN}",
+      "seasonTemplateFolderId": "${LEAGUE_SEASON_TEMPLATE_FOLDER_ID}"
+    }
   }
 }
 EOF
