@@ -16,6 +16,10 @@ on:
           - feature
           - major
 
+# Org repos default GITHUB_TOKEN to read-only; this job pushes/creates releases.
+permissions:
+  contents: write
+
 jobs:
   version-bump:
     name: "Bump version"

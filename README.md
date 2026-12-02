@@ -1,5 +1,7 @@
-#  VESA apex scrim bot
+# VESA Apex Discord bot
 A multipurpose bot to track scrim signups, low prio and player performance among other things
+
+[![Pull request build check](https://github.com/vesa-gg/discord-bot/actions/workflows/pr-check.yml/badge.svg)](https://github.com/vesa-gg/discord-bot/actions/workflows/pr-check.yml)
 
 ## Usage
 
@@ -77,7 +79,7 @@ They depend on services in the services/ directory
 
 ## Deploying
 
-The `main` branch is tracked by heroku and automatically deploys.
+The `main` branch of [vesa-gg/discord-bot](https://github.com/vesa-gg/discord-bot) is tracked by heroku (GitHub integration, automatic deploys) and automatically deploys.
 
 ### Test commands on a server
 
@@ -88,6 +90,8 @@ Refer to the [official nhost documentation](https://github.com/nhost/nhost/tree/
 * make sure to also have docker installed
 
 Start nhost by running the `npm run nhost` command, you can then navigate to the dashboard link the command gives you to see that its running correctly
+
+> The Nhost project is moving to [`vesa-gg/core`](https://github.com/vesa-gg/core) (`core/nhost/`, pulled from production). Until that lands on core's `main`, this repo's `nhost/` still works; afterwards, run `npm run nhost` from `core` instead. This repo's `nhost/` gets removed in the migration's cleanup step.
 
 **Local nhost DNS setup (required once per machine)**
 

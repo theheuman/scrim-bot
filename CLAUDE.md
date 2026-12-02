@@ -1,8 +1,10 @@
-# VESA Apex Scrim Bot — Claude Context
+# VESA Apex Discord Bot — Claude Context
 
-A TypeScript Discord bot for the VESA Apex community. Manages scrim signups, priority (prio) tracking, player bans, MMR, and league signups. Integrates with Nhost (Hasura/GraphQL) as the database, Overstat for Apex tournament stats, HuggingFace for ML data uploads, and Google Sheets for league rosters.
+A TypeScript Discord bot for the VESA Apex community (repo: [vesa-gg/discord-bot](https://github.com/vesa-gg/discord-bot)). Manages scrim signups, priority (prio) tracking, player bans, MMR, and league signups. Integrates with Nhost (Hasura/GraphQL) as the database, Overstat for Apex tournament stats, HuggingFace for match data uploads, and Google Sheets for league rosters.
 
 Deploys automatically to Heroku from the `main` branch.
+
+**Domain and DB logic lives in [`@vesa-gg/core`](https://github.com/vesa-gg/core)**, not in this repo: the `DB`/`NhostDb` layer, models, repositories, and every service except `DiscordService` and `AlertService`. scrim-bot pins an exact core tag in `package.json` (`github:vesa-gg/core#vX.Y.Z`) and keeps only the Discord-specific glue: commands, events, the Discord client, and the two Discord-backed services. Changes to business logic, DB queries, or `DbTable` go in core, then get picked up here by bumping the pinned tag.
 
 ---
 
@@ -21,23 +23,18 @@ src/
     command.ts    # Abstract base classes: Command, AdminCommand, MemberCommand
     interaction.ts # CustomInteraction wrapper
     index.ts      # Instantiates and exports commonCommands, scrimCommands, leagueCommands
-  services/       # Business logic (one class per domain)
-    index.ts      # Singleton service instances — wired together here
-  db/
-    db.ts         # Abstract DB class with all query methods
-    nhost.db.ts   # Concrete NhostDb implementation (Hasura GraphQL)
-    types.ts      # DB type system (LogicalExpression, DbTable, etc.)
-    table.interfaces.ts # Raw DB row shapes
-  models/         # Domain interfaces (Scrim, Player, Prio, etc.)
+  services/
+    index.ts      # Builds core's services (and NhostDb) with this app's config — wired together here
+    discord.ts    # DiscordService — implements core's ScrimNotifier
+    alert.ts      # AlertService — implements core's AlertSink
   events/         # Discord event handlers (ready, interactionCreate)
-  utility/        # Shared helpers (time parsing, Discord type guards)
+  utility/        # Discord helpers (type guards, toActor/memberRoleIds, scrim text variables)
   config.ts       # Reads config.json (dev) or env vars (prod)
 
 test/
-  services/       # Jest unit tests for each service
+  services/       # DiscordService tests (service + DB tests live in core)
   commands/       # Jest unit tests for commands
-  mocks/          # Mock classes (DbMock, service mocks)
-  db.test.ts      # DB layer tests
+  mocks/          # Mock classes (magickal-mock, command mocks)
 
 docs/
   adr/            # Architecture Decision Records (ADR-0001 through ADR-0011)
@@ -149,13 +146,13 @@ Default to `invisibleReply()` for async commands (see ADR-0001). The `deferReply
 
 ### Services
 
-Services contain all business logic. They are constructed as singletons in `src/services/index.ts` and injected into commands via constructor. When adding a new service, wire it up in `services/index.ts` and inject it into any commands that need it.
+Services contain all business logic and live in `@vesa-gg/core` (except `DiscordService` and `AlertService`). They are constructed as singletons in `src/services/index.ts` and injected into commands via constructor. When adding a new service, add it to core, then wire it up in `services/index.ts` and inject it into any commands that need it.
 
-Services receive a `DB` instance (not `NhostDb` directly) so they remain testable with `DbMock`.
+Core services take a transport-agnostic `Actor` (`{ id, displayName, roleIds }`) or plain `roleIds` instead of discord.js types. Build these from a `GuildMember` with `toActor()` / `memberRoleIds()` in `src/utility/utility.ts`.
 
 ### Database Layer
 
-All DB access goes through the abstract `DB` class. Never reference `NhostDb` directly outside of `db/nhost.db.ts` and `services/index.ts`.
+The DB layer lives in `@vesa-gg/core`. All DB access goes through its abstract `DB` class. In this repo, never reference `NhostDb` outside `services/index.ts`.
 
 Use the query builder methods for standard operations:
 ```ts
@@ -217,13 +214,9 @@ Inject into every service that can encounter unexpected errors. The top-level `e
 
 Tests live in `test/` and mirror the `src/` structure. Run with `npm run test` or `npm run test:watch`.
 
-Each service test:
-- Creates a `DbMock` instance
-- Instantiates the service with the mock
-- Uses `jest.spyOn(dbMock, 'methodName').mockReturnValue(...)` to control DB responses
-- Tests are grouped in `describe()` blocks per method
+Service and DB tests (and `DbMock`) live in `@vesa-gg/core`. Tests here cover commands and `DiscordService`; they mock core services with `provideMagickalMock()` and `jest.spyOn(...)`.
 
-When adding a new service method that touches the DB, add it to `DbMock` in `test/mocks/db.mock.ts` and write tests covering the happy path and key error cases.
+When adding a new service method that touches the DB, add it to `DbMock` in core's `test/mocks/db.mock.ts` and write tests there covering the happy path and key error cases.
 
 Use `jest.mock("../../src/config", ...)` at the top of test files that reference `appConfig` to avoid needing real credentials.
 
@@ -268,7 +261,7 @@ Test new or modified commands on a private Discord server before merging to `mai
 - `AdminCommand` already sends an initial invisible reply during auth check, so `run()` should use `editReply()` not `reply()`.
 - The scrim guild and league guild are **separate Discord servers** with separate guild IDs.
 - `lobbySize` is 20 in prod, 1–3 in dev (set in config).
-- When adding a new DB table, add it to the `DbTable` enum in `src/db/types.ts`.
+- When adding a new DB table, add it to the `DbTable` enum in core's `src/db/types.ts`.
 - `insertPlayers` de-duplicates by `discordId` before inserting — safe to call with overlapping player lists.
 - HuggingFace uploads are best-effort: errors are caught and logged but don't fail the operation.
 - The `@ts-expect-error` in `logInteraction` (dynamic Discord getter call by method name string) is intentional — leave it.

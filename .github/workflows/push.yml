@@ -5,6 +5,10 @@ on:
     branches:
       - 'main'
 
+# Org repos default GITHUB_TOKEN to read-only; this job pushes/creates releases.
+permissions:
+  contents: write
+
 jobs:
   release:
     name: 'Release'

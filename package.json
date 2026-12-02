@@ -1,9 +1,17 @@
 {
-  "name": "scrim-bot",
+  "name": "discord-bot",
   "description": "A multipurpose bot to track scrim signups, low prio and player performance among other things",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "Jacob Heuman",
   "license": "LGPL-3.0-only",
+  "homepage": "https://github.com/vesa-gg/discord-bot#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vesa-gg/discord-bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vesa-gg/discord-bot/issues"
+  },
   "scripts": {
     "start": "NODE_ENV=dev node dist/index.js",
     "start:prod": "NODE_ENV=prod node dist/index.js",
