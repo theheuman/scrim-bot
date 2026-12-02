@@ -1,6 +1,6 @@
 # VESA Apex Discord Bot — Claude Context
 
-A TypeScript Discord bot for the VESA Apex community (repo: [vesa-gg/discord-bot](https://github.com/vesa-gg/discord-bot)). Manages scrim signups, priority (prio) tracking, player bans, MMR, and league signups. Integrates with Nhost (Hasura/GraphQL) as the database, Overstat for Apex tournament stats, HuggingFace for ML data uploads, and Google Sheets for league rosters.
+A TypeScript Discord bot for the VESA Apex community (repo: [vesa-gg/discord-bot](https://github.com/vesa-gg/discord-bot)). Manages scrim signups, priority (prio) tracking, player bans, MMR, and league signups. Integrates with Nhost (Hasura/GraphQL) as the database, Overstat for Apex tournament stats, HuggingFace for match data uploads, and Google Sheets for league rosters.
 
 Deploys automatically to Heroku from the `main` branch.
 
