@@ -89,6 +89,8 @@ Refer to the [official nhost documentation](https://github.com/nhost/nhost/tree/
 
 Start nhost by running the `npm run nhost` command, you can then navigate to the dashboard link the command gives you to see that its running correctly
 
+> The Nhost project is moving to [`vesa-gg/core`](https://github.com/vesa-gg/core) (`core/nhost/`, pulled from production). Until that lands on core's `main`, this repo's `nhost/` still works; afterwards, run `npm run nhost` from `core` instead. This repo's `nhost/` gets removed in the migration's cleanup step.
+
 **Local nhost DNS setup (required once per machine)**
 
 nhost-js generates URLs like `https://local.graphql.nhost.run` for `subdomain: "local"`, but the actual local services run at `*.local.nhost.run` (e.g. `local.graphql.local.nhost.run`). The browser resolves these via DNS-over-HTTPS, but Node.js uses the system DNS resolver which won't have these records.
